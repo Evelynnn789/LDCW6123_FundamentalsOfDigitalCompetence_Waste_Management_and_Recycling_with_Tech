@@ -2,6 +2,8 @@
 # include <string>   // For string manipulation
 # include <cstdlib>  // For system calls (like system("cls"))
 # include <fstream>  // For file operations
+# include <chrono> // For time-related functions
+# include <thread>  // For sleep functionality
 
 using namespace std;  // Use the standard namespace to avoid prefixing std::
 
@@ -16,6 +18,11 @@ void showMenu();
 void login();
 bool registerUser();
 void continueAsGuest();
+
+void showSortMenu();
+void showHelp();
+void sortWaste(string waste);
+bool confirmExit();
 
 int main() {
     int choice;
@@ -45,6 +52,11 @@ int main() {
         case 3:
             continueAsGuest();
             break;
+        case 4:
+            system("cls"); // Clear the console screen
+            cout << "Thank you for visiting/exploring Waste Management and Recycling with Tech!" << endl;
+            cout << "\nSee you next time and have a great day!\n" << endl;
+            return 0; // Exit the program
         default:
             cout << "Invalid choice. Please restart the program." << endl;
     }
@@ -56,6 +68,7 @@ void showMenu() {
     cout << "1. Login" << endl;
     cout << "2. Register" << endl;
     cout << "3. Continue as Guest" << endl;
+    cout << "4. Exit" << endl;
 }
 
 // Function to trim whitespace from the beginning and end of a string
@@ -113,6 +126,13 @@ void login() {
         if(found) {
             cout << "\nLogin successful!" << endl;
             cout << "\nWelcome back, " << username << "!" << endl;
+            cout << "\nPress enter to continue...";
+            cin.ignore(); // Wait for user to press enter
+
+            system("cls"); // Clear the console screen
+            cout << "Loading..." << endl;
+            this_thread::sleep_for(chrono::seconds(2)); // Simulate loading time
+            showSortMenu();
             break;
         } else {
             cout << "\nInvalid username or password. Please try again." << endl;
@@ -203,4 +223,25 @@ void continueAsGuest() {
     system("cls"); // Clear the console screen
     cout << "\n========== Continue as Guest ==========" << endl;
     cout << "\nWelcome Guest!" << endl;
+    cout << "\nPress enter to continue...";
+    cin.ignore(); // Wait for user to press enter
+
+    system("cls"); // Clear the console screen
+    cout << "Loading..." << endl;
+    this_thread::sleep_for(chrono::seconds(2)); // Simulate loading time
+    showSortMenu();
+}
+
+// === Sorter Menu ===
+void showSortMenu() {
+    system("cls"); // Clear the console screen
+    
+    cout << "\n___--=========(o)==========--___\n";
+    cout << "       SMART WASTE SORTER\n";
+    cout << "================================\n";
+    cout << "1. Sort Waste\n";
+    cout << "2. Help / Info\n";
+    cout << "3. Exit\n";
+    cout << "--------->===++o++===<----------\n";
+    cout << "Enter your choice (1-3): ";
 }
