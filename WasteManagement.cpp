@@ -234,14 +234,59 @@ void continueAsGuest() {
 
 // === Sorter Menu ===
 void showSortMenu() {
-    system("cls"); // Clear the console screen
-    
-    cout << "\n___--=========(o)==========--___\n";
-    cout << "       SMART WASTE SORTER\n";
-    cout << "================================\n";
-    cout << "1. Sort Waste\n";
-    cout << "2. Help / Info\n";
-    cout << "3. Exit\n";
-    cout << "--------->===++o++===<----------\n";
-    cout << "Enter your choice (1-3): ";
+    int choice;
+
+    while (true) {
+        system("cls"); // Clear the console screen
+
+        cout << "\n___--=========(o)==========--___\n";
+        cout << "       SMART WASTE SORTER\n";
+        cout << "================================\n";
+        cout << "1. Sort Waste\n";
+        cout << "2. Help / Info\n";
+        cout << "3. Exit\n";
+        cout << "--------->===++o++===<----------\n";
+        cout << "Enter your choice (1-3): ";
+        cin >> choice;
+        cin.ignore(); // Flush newline
+
+        switch (choice) {
+            case 1: {
+                string wasteType;
+                system("cls"); // Clear the console screen
+                cout << "\nEnter waste type (Plastic, Paper, Glass, Food): ";
+                getline(cin, wasteType);
+                sortWaste(wasteType);
+                cout << "\nThank you for keeping the city green!\n";
+                cout << "\nPress enter to return to the main menu...";
+                cin.ignore();
+                break;
+            }
+            case 2:
+                // showHelp();
+                break;
+            case 3:
+                return;
+            default:
+                cout << "Invalid choice. Please try again." << endl;
+                cin.ignore();
+        }
+    }
+}
+
+void sortWaste(string waste) {
+    cout << "\n[Waste Type Detected]: " << waste << endl;
+
+    if (waste == "plastic") {
+        cout << "[Category: Recyclable] Recycle in the plastic bin (Color: ORANGE).\n";
+    } else if (waste == "paper") {
+        cout << "[Category: Recyclable] Recycle in the paper bin (Color: BLUE).\n";
+    } else if (waste == "glass") {
+        cout << "[Category: Recyclable] Recycle in the glass bin (Color: BROWN).\n";
+    } else if (waste == "food") {
+        cout << "[Category: Organic] Compost it in the organic bin.(Dedicated bin)\n";
+    } else {
+        cout << "[Error] Unrecognized waste type. Please enter a valid option.\n";
+        return;
+    }
 }
