@@ -39,3 +39,22 @@ void showHelp() {
     cout << "Press Enter to return to the menu...\n";
     cin.get(); // Wait for Enter
 }
+
+void sortWaste(string waste) {
+    cout << "\n[Waste Type Detected]: " << waste << endl;
+
+    if (waste == "plastic") {
+        cout << "[Category: Recyclable] Recycle in the plastic bin (Color: ORANGE).\n";
+    } else if (waste == "paper") {
+        cout << "[Category: Recyclable] Recycle in the paper bin (Color: BLUE).\n";
+    } else if (waste == "glass") {
+        cout << "[Category: Recyclable] Recycle in the glass bin (Color: BROWN).\n";
+    } else if (waste == "food") {
+        cout << "[Category: Organic] Compost it in the organic bin.(Dedicated bin)\n";
+    } else {
+        cout << "[Error] Unrecognized waste type. Please enter a valid option.\n";
+        return;
+    }
+
+    cout << "Thank you for keeping the city green!\n";
+}
