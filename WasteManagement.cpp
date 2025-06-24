@@ -13,7 +13,7 @@ struct User {
     string password;
 };
 
-// Function prototypes
+// === Function prototypes ===
 void showMenu();
 void login();
 bool registerUser();
@@ -63,6 +63,8 @@ int main() {
 
     return 0;
 }
+
+// === Main Menu Startup ===
 void showMenu() {
     cout << "\nPlease choose an option:" << endl;
     cout << "1. Login" << endl;
@@ -79,7 +81,7 @@ string trim(const string& str) {
     return str.substr(first, last - first + 1);
 }
 
-// User login function
+// === User Login ===
 void login() {
     while (true) {
         string username, password;
@@ -126,23 +128,23 @@ void login() {
         if(found) {
             cout << "\nLogin successful!" << endl;
             cout << "\nWelcome back, " << username << "!" << endl;
-            cout << "\nPress enter to continue...";
+            cout << "\nPress Enter to continue...";
             cin.ignore(); // Wait for user to press enter
 
             system("cls"); // Clear the console screen
-            cout << "Loading..." << endl;
+            cout << "Loading...";
             this_thread::sleep_for(chrono::seconds(2)); // Simulate loading time
             showSortMenu();
             break;
         } else {
             cout << "\nInvalid username or password. Please try again." << endl;
-            cout << "\nPress enter to re-login.";
+            cout << "\nPress Enter to re-login.";
             cin.ignore(); // Wait for user to press enter
         }
     }
 }
 
-// User registration function
+// === User Registration ===
 bool registerUser() {
     string username, password, confirmPassword;
 
@@ -173,7 +175,7 @@ bool registerUser() {
 
         if (usernameExists) {
             cout << "\nUsername already exists. Please enter a different username." << endl;
-            cout << "\nPress enter to re-register.";
+            cout << "\nPress Enter to re-register.";
             cin.ignore(); // Wait for user to press enter
             continue; // Repeat registration
         }
@@ -189,7 +191,7 @@ bool registerUser() {
         // Check for minimum password length
         if (password.length() < 6 || confirmPassword.length() < 6) {
             cout << "\nYour password must be at least 6 characters long." << endl;
-            cout << "\nPress enter to re-register.";
+            cout << "\nPress Enter to re-register.";
             cin.ignore(); // Wait for user to press enter
             continue; // Repeat registration
         }
@@ -212,13 +214,13 @@ bool registerUser() {
             return true; // Registration successful
         } else {
             cout << "\nPassword and Confirm Password does not match. Please try again." << endl;
-            cout << "\nPress enter to re-register.";
+            cout << "\nPress Enter to re-register.";
             cin.ignore(); // Wait for user to press enter
         }
     }
 }
 
-// User continues as a guest function
+// === User Continue As Guest ===
 void continueAsGuest() {
     system("cls"); // Clear the console screen
     cout << "\n========== Continue as Guest ==========" << endl;
@@ -227,7 +229,7 @@ void continueAsGuest() {
     cin.ignore(); // Wait for user to press enter
 
     system("cls"); // Clear the console screen
-    cout << "Loading..." << endl;
+    cout << "Loading...";
     this_thread::sleep_for(chrono::seconds(2)); // Simulate loading time
     showSortMenu();
 }
@@ -258,12 +260,12 @@ void showSortMenu() {
                 getline(cin, wasteType);
                 sortWaste(wasteType);
                 cout << "\nThank you for keeping the city green!\n";
-                cout << "\nPress enter to return to the main menu...";
+                cout << "\nPress Enter to return to the main menu...";
                 cin.ignore();
                 break;
             }
             case 2:
-                // showHelp();
+                showHelp();
                 break;
             case 3:
                 return;
@@ -274,6 +276,7 @@ void showSortMenu() {
     }
 }
 
+// === Sorting Waste ===
 void sortWaste(string waste) {
     cout << "\n[Waste Type Detected]: " << waste << endl;
 
@@ -289,4 +292,21 @@ void sortWaste(string waste) {
         cout << "[Error] Unrecognized waste type. Please enter a valid option.\n";
         return;
     }
+}
+
+// === Shorting Help ===
+void showHelp() {
+    system("cls"); // Clear the console screen
+    cout << "\n--- SMART WASTE SORTER: USER GUIDE ---\n";
+    cout << "This tool helps you dicided how to properly handle everyday waste.\n";
+    cout << "\nSupported Waste Types (by category):\n";
+    cout << "[Recyclable] plastic, paper, glass\n";
+    cout << "[Organic]    food\n";
+    cout << "\nQuick Tips:\n";
+    cout << " - Always separate food waste from recyclable items.\n";
+    cout << " - Clean recyclable items before disposal.\n";
+    cout << " - Avoid mixing trash types to support proper recycling.\n";
+    cout << "---------------------------------------------\n";
+    cout << "Press Enter to return to the menu...\n";
+    cin.get(); // Wait for Enter
 }
