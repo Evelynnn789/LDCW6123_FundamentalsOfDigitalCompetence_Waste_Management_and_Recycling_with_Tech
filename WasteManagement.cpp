@@ -1,5 +1,7 @@
-#include <iostream>  // For input and output
-#include <string>   // For string manipulation
+# include <iostream>  // For input and output
+# include <string>   // For string manipulation
+# include <cstdlib>  // For system calls (like system("cls"))
+# include <fstream>  // For file operations
 
 using namespace std;  // Use the standard namespace to avoid prefixing std::
 
@@ -12,13 +14,13 @@ struct User {
 // Function prototypes
 void showMenu();
 void login();
-void registerUser();
+bool registerUser();
 void continueAsGuest();
 
 int main() {
     int choice;
 
-    system("cls");
+    system("cls"); // Clear the console screen
     // Display title
     cout << "========================================================" << endl;
     cout << "\tWaste Management and Recycling with Tech" << endl;
@@ -36,7 +38,9 @@ int main() {
             login();
             break;
         case 2:
-            registerUser();
+            if(registerUser()) {
+                login(); // After registration, redirect to login
+            }
             break;
         case 3:
             continueAsGuest();
@@ -47,7 +51,6 @@ int main() {
 
     return 0;
 }
-
 void showMenu() {
     cout << "\nPlease choose an option:" << endl;
     cout << "1. Login" << endl;
@@ -55,41 +58,149 @@ void showMenu() {
     cout << "3. Continue as Guest" << endl;
 }
 
+// Function to trim whitespace from the beginning and end of a string
+string trim(const string& str) {
+    size_t first = str.find_first_not_of(" \t\r\n");
+    if (first == string::npos) return "";
+    size_t last = str.find_last_not_of(" \t\r\n");
+    return str.substr(first, last - first + 1);
+}
+
+// User login function
 void login() {
-    string username, password;
+    while (true) {
+        string username, password;
+        bool found = false; // Flag to check if user is found
 
-    system("cls");
-    cout << "\n--- Login ---" << endl;
-    cout << "Username: ";
-    getline(cin, username);
-    cout << "Password: ";
-    getline(cin, password);
+        system("cls"); // Clear the console screen
+        cout << "\n========== Login ==========" << endl;
+        
+        cout << "Username: ";
+        getline(cin, username);
+        
+        cout << "Password: ";
+        getline(cin, password);
 
-    // Placeholder logic (no real authentication)
-    cout << "Login successful!" << username << endl;
-    cout << "Welcome back, " << username << "!" << endl;
+        // Open the user file to check credentials
+        ifstream inFile("user.txt");
+        if (!inFile.is_open()) {
+            cout << "Unable to open user.txt file!" << endl;
+            return;
+        }
+
+        // Read the file line by line
+        string line;
+        while(getline(inFile, line)) {
+            size_t pos1 = line.find(","); // Find the first comma
+            size_t pos2 = line.find(",", pos1 + 1); // Find the second comma
+
+            // If both commas are found, extract username and password
+            if(pos1 != string::npos && pos2 != string::npos) {
+                string fileUsername = trim(line.substr(0, pos1));
+                string filePassword = trim(line.substr(pos1 + 1, pos2 - pos1 - 1));
+                
+                // Check if the entered username and password matches
+                if (fileUsername == username && filePassword == password) {
+                    found = true;
+                    break;
+                }
+            }
+        }
+
+        inFile.close(); // Close the file after reading
+
+        // If user is found, break the loop
+        if(found) {
+            cout << "\nLogin successful!" << endl;
+            cout << "\nWelcome back, " << username << "!" << endl;
+            break;
+        } else {
+            cout << "\nInvalid username or password. Please try again." << endl;
+            cout << "\nPress enter to re-login.";
+            cin.ignore(); // Wait for user to press enter
+        }
+    }
 }
 
-void registerUser() {
-    string username, password;
+// User registration function
+bool registerUser() {
+    string username, password, confirmPassword;
 
-    system("cls");
-    cout << "\n--- Register ---" << endl;
-    cout << "Choose a username: ";
-    getline(cin, username);
-    cout << "Choose a password: ";
-    getline(cin, password);
+    while (true) {
+        system("cls"); // Clear the console screen
+        cout << "\n========== Register ==========" << endl;
+        
+        cout << "Enter a username: ";
+        getline(cin, username);
 
-    // Placeholder logic (no real registration)
-    cout << "\nRegistration successful!" << endl;
-    cout << "\nWelcome, " << username << "! \nYou may press enter to go to the login page." << endl;
-    cin.ignore();  // Wait for user to press enter
+        // Check if username already exists
+        bool usernameExists = false;
+        ifstream inFile("user.txt");
+        if (inFile.is_open()) {
+            string line;
+            while (getline(inFile, line)) {
+                size_t pos = line.find(",");
+                if (pos != string::npos) {
+                    string fileUsername = trim(line.substr(0, pos));
+                    if (fileUsername == username) {
+                        usernameExists = true;
+                        break;
+                    }
+                }
+            }
+            inFile.close(); // Close the file after reading
+        }
 
-    login(); 
+        if (usernameExists) {
+            cout << "\nUsername already exists. Please enter a different username." << endl;
+            cout << "\nPress enter to re-register.";
+            cin.ignore(); // Wait for user to press enter
+            continue; // Repeat registration
+        }
+        
+        // Prompt for password
+        cout << "Enter a password" << "\n(MUST be in 6 digits long): ";
+        getline(cin, password);
+
+        // Prompt for confirm password
+        cout << "Confirm your password: ";
+        getline(cin, confirmPassword);
+
+        // Check for minimum password length
+        if (password.length() < 6 || confirmPassword.length() < 6) {
+            cout << "\nYour password must be at least 6 characters long." << endl;
+            cout << "\nPress enter to re-register.";
+            cin.ignore(); // Wait for user to press enter
+            continue; // Repeat registration
+        }
+
+        // Check if passwords match
+        if (password == confirmPassword) {
+            // Save to file
+            ofstream outFile("user.txt", ios::app);
+            if (outFile.is_open()) {
+                outFile << username << "," << password << "," << confirmPassword << endl;
+                outFile.close();
+            } else {
+                cout << "Error opening file!" << endl;
+                return false; // Exit registration
+            }
+            
+            cout << "\nRegistration successful!" << endl;
+            cout << "\nWelcome, " << username << "! \nYou may press enter to go to the login page." << endl;
+            cin.ignore();  // Wait for user to press enter
+            return true; // Registration successful
+        } else {
+            cout << "\nPassword and Confirm Password does not match. Please try again." << endl;
+            cout << "\nPress enter to re-register.";
+            cin.ignore(); // Wait for user to press enter
+        }
+    }
 }
 
+// User continues as a guest function
 void continueAsGuest() {
-    system("cls");
-    cout << "\n--- Continue as Guest ---" << endl;
+    system("cls"); // Clear the console screen
+    cout << "\n========== Continue as Guest ==========" << endl;
     cout << "\nWelcome Guest!" << endl;
 }
