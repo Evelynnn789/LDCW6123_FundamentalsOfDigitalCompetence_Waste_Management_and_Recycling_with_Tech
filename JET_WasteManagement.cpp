@@ -22,3 +22,20 @@ void showSortMenu() {
     cout << "--------->===++o++===<----------\n";
     cout << "Enter your choice (1-3): ";
 }
+
+// === Shorting Help ===
+void showHelp() {
+    cin.ignore(); // clear leftover newline
+    cout << "\n--- SMART WASTE SORTER: USER GUIDE ---\n";
+    cout << "This tool helps you dicided how to properly handle everyday waste.\n";
+    cout << "\nSupported Waste Types (by category):\n";
+    cout << " [Recyclable] plastic, paper, glass\n";
+    cout << "[Organic]    food\n";
+    cout << "\nQuick Tips:\n";
+    cout << " - Always separate food waste from recyclable items.\n";
+    cout << " - Clean recyclable items before disposal.\n";
+    cout << " - Avoid mixing trash types to support proper recycling.\n";
+    cout << "---------------------------------------------\n";
+    cout << "Press Enter to return to the menu...\n";
+    cin.get(); // Wait for Enter
+}
