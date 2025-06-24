@@ -58,3 +58,10 @@ void sortWaste(string waste) {
 
     cout << "Thank you for keeping the city green!\n";
 }
+
+bool confirmExit() {
+    char confirm;
+    cout << "Are you sure you want to exit? (y/n): ";
+    cin >> confirm;
+    return (confirm == 'y' || confirm == 'Y');
+}
