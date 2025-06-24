@@ -25,40 +25,42 @@ void sortWaste(string waste);
 bool confirmExit();
 
 int main() {
-    int choice;
+    while (true) {
+        int choice;
 
-    system("cls"); // Clear the console screen
-    // Display title
-    cout << "========================================================" << endl;
-    cout << "\tWaste Management and Recycling with Tech" << endl;
-    cout << "========================================================" << endl;
-    cout << "\nWelcome to a cleaner future with smart recycling!" << endl;
+        system("cls"); // Clear the console screen
+        // Display title
+        cout << "========================================================" << endl;
+        cout << "\tWaste Management and Recycling with Tech" << endl;
+        cout << "========================================================" << endl;
+        cout << "\nWelcome to a cleaner future with smart recycling!" << endl;
 
-    // Show menu options
-    showMenu();
-    cout << "\nEnter your choice (1-3): ";
-    cin >> choice;
-    cin.ignore();  // Flush newline
+        // Show menu options
+        showMenu();
+        cout << "\nEnter your choice (1-3): ";
+        cin >> choice;
+        cin.ignore();  // Flush newline
 
-    switch (choice) {
-        case 1:
-            login();
-            break;
-        case 2:
-            if(registerUser()) {
-                login(); // After registration, redirect to login
-            }
-            break;
-        case 3:
-            continueAsGuest();
-            break;
-        case 4:
-            system("cls"); // Clear the console screen
-            cout << "Thank you for visiting/exploring Waste Management and Recycling with Tech!" << endl;
-            cout << "\nSee you next time and have a great day!\n" << endl;
-            return 0; // Exit the program
-        default:
-            cout << "Invalid choice. Please restart the program." << endl;
+        switch (choice) {
+            case 1:
+                login();
+                break;
+            case 2:
+                if(registerUser()) {
+                    login(); // After registration, redirect to login
+                }
+                break;
+            case 3:
+                continueAsGuest();
+                break;
+            case 4:
+                system("cls"); // Clear the console screen
+                cout << "Thank you for visiting/exploring Waste Management and Recycling with Tech!" << endl;
+                cout << "\nSee you next time and have a great day!\n" << endl;
+                return 0; // Exit the program
+            default:
+                cout << "Invalid choice. Please restart the program." << endl;
+        }
     }
 
     return 0;
@@ -70,7 +72,7 @@ void showMenu() {
     cout << "1. Login" << endl;
     cout << "2. Register" << endl;
     cout << "3. Continue as Guest" << endl;
-    cout << "4. Exit" << endl;
+    cout << "4. Exit Program" << endl;
 }
 
 // Function to trim whitespace from the beginning and end of a string
@@ -133,7 +135,7 @@ void login() {
 
             system("cls"); // Clear the console screen
             cout << "Loading...";
-            this_thread::sleep_for(chrono::seconds(2)); // Simulate loading time
+            this_thread::sleep_for(chrono::seconds(1)); // Simulate loading time
             showSortMenu();
             break;
         } else {
@@ -230,7 +232,7 @@ void continueAsGuest() {
 
     system("cls"); // Clear the console screen
     cout << "Loading...";
-    this_thread::sleep_for(chrono::seconds(2)); // Simulate loading time
+    this_thread::sleep_for(chrono::seconds(1)); // Simulate loading time
     showSortMenu();
 }
 
@@ -246,7 +248,7 @@ void showSortMenu() {
         cout << "================================\n";
         cout << "1. Sort Waste\n";
         cout << "2. Help / Info\n";
-        cout << "3. Exit\n";
+        cout << "3. Exit Sort Menu\n";
         cout << "--------->===++o++===<----------\n";
         cout << "Enter your choice (1-3): ";
         cin >> choice;
@@ -268,7 +270,16 @@ void showSortMenu() {
                 showHelp();
                 break;
             case 3:
-                return;
+                if (confirmExit()) {
+                    system("cls"); // Clear the console screen
+                    cout << "Exiting...";
+                    this_thread::sleep_for(chrono::seconds(1)); // Simulate loading time
+                    return;
+                } else {
+                    cout << "\nLogout cancelled. Press Enter to return to the main menu...\n";
+                    cin.ignore(); // Wait for user to press enter
+                }
+                break;
             default:
                 cout << "Invalid choice. Please try again." << endl;
                 cin.ignore();
@@ -309,4 +320,11 @@ void showHelp() {
     cout << "---------------------------------------------\n";
     cout << "Press Enter to return to the menu...\n";
     cin.get(); // Wait for Enter
+}
+
+bool confirmExit() {
+    char confirm;
+    cout << "Are you sure you want to exit sort menu? (y/n): ";
+    cin >> confirm;
+    return (confirm == 'y' || confirm == 'Y');
 }
